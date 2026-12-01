@@ -42,6 +42,22 @@ aws dynamodb create-table \
         "ReadCapacityUnits": 1,
         "WriteCapacityUnits": 1
       }
+    },
+    {
+      "IndexName": "GSI1_PK_Index_All",
+      "KeySchema": [
+        {
+          "AttributeName": "GSI1_PK",
+          "KeyType": "HASH"
+        }
+      ],
+      "Projection": {
+        "ProjectionType": "ALL"
+      },
+      "ProvisionedThroughput": {
+        "ReadCapacityUnits": 1,
+        "WriteCapacityUnits": 1
+      }
     }
   ]' \
   --provisioned-throughput ReadCapacityUnits=20,WriteCapacityUnits=20
